@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare | Appointments</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">✚ MediCare</div>
+        <nav>
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="patients.html">♙ Patients</a>
+            <a href="doctors.html">✚ Doctors</a>
+            <a href="appointments.html" class="active">▣ Appointments</a>
+            <a href="index.html" onclick="logout(); return false;">↪ Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Appointment Management</h1>
+                <p>Book and manage hospital appointments</p>
+            </div>
+            <strong id="userRole"></strong>
+        </header>
+
+        <section class="panel">
+            <h2>Book Appointment</h2>
+
+            <form id="appointmentForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Patient</label>
+                        <select id="appointmentPatient" required></select>
+                    </div>
+
+                    <div>
+                        <label>Doctor</label>
+                        <select id="appointmentDoctor" required></select>
+                    </div>
+
+                    <div>
+                        <label>Appointment Date</label>
+                        <input id="appointmentDate" type="date" required>
+                    </div>
+
+                    <div>
+                        <label>Available Time Slot</label>
+                        <select id="appointmentTime" required></select>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="appointmentSubmit">
+                    Confirm Appointment
+                </button>
+
+                <a class="btn secondary" href="patients.html">
+                    Register New Patient
+                </a>
+
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>All Appointments</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Token</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="appointmentTable"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
