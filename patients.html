@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare | Patients</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">✚ MediCare</div>
+        <nav>
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="patients.html" class="active">♙ Patients</a>
+            <a href="doctors.html">✚ Doctors</a>
+            <a href="appointments.html">▣ Appointments</a>
+            <a href="index.html" onclick="logout(); return false;">↪ Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Patient Management</h1>
+                <p>Register and manage patient records</p>
+            </div>
+            <strong id="userRole"></strong>
+        </header>
+
+        <section class="panel">
+            <h2>Patient Registration</h2>
+
+            <form id="patientForm">
+                <div class="form-grid">
+
+                    <div>
+                        <label>Full Name</label>
+                        <input id="patientName" required>
+                    </div>
+
+                    <div>
+                        <label>Age</label>
+                        <input id="patientAge" type="number"
+                               min="0" max="120" required>
+                    </div>
+
+                    <div>
+                        <label>Gender</label>
+                        <select id="patientGender" required>
+                            <option value="">Select Gender</option>
+                            <option>Female</option>
+                            <option>Male</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>CNIC (Demo)</label>
+                        <input id="patientCnic"
+                               placeholder="00000-0000000-0"
+                               pattern="[0-9]{5}-[0-9]{7}-[0-9]"
+                               required>
+                    </div>
+
+                    <div>
+                        <label>Contact Number</label>
+                        <input id="patientPhone" type="tel"
+                               pattern="[0-9]{11}" required>
+                    </div>
+
+                    <div>
+                        <label>Emergency Contact</label>
+                        <input id="emergencyPhone" type="tel"
+                               pattern="[0-9]{11}" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="patientSubmit">
+                    Register Patient
+                </button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Registered Patients</h2>
+
+            <input id="patientSearch"
+                   placeholder="Search by name, MRN, CNIC or phone">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>MRN</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Contact</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="patientTable"></tbody>
+            </table>
+        </section>
+
+        <p>Academic Prototype — Use dummy data only.</p>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

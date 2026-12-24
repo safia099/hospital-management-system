@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare | Doctors</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">✚ MediCare</div>
+        <nav>
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="patients.html">♙ Patients</a>
+            <a href="doctors.html" class="active">✚ Doctors</a>
+            <a href="appointments.html">▣ Appointments</a>
+            <a href="index.html" onclick="logout(); return false;">↪ Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Our Doctors</h1>
+                <p>Find doctors by name or specialization</p>
+            </div>
+            <strong id="userRole"></strong>
+        </header>
+
+        <section class="panel">
+            <input id="doctorSearch"
+                   placeholder="Search doctors or departments...">
+        </section>
+
+        <div class="doctor-grid" id="doctorGrid"></div>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
