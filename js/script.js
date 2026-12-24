@@ -1,3 +1,30 @@
+﻿
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const role = loginForm.querySelector("select").value;
+
+        sessionStorage.setItem("userRole", role);
+
+        window.location.href = "dashboard.html";
+    });
+}
+
+const userRole = document.getElementById("userRole");
+
+if (userRole) {
+    userRole.textContent =
+        sessionStorage.getItem("userRole") || "Demo User";
+}
+
+function logout() {
+    sessionStorage.clear();
+    window.location.href = "index.html";
+}
+
 
 // Local Storage
 
@@ -173,7 +200,7 @@ function renderDoctors() {
         (d.name + " " + d.department).toLowerCase().includes(search)
     ).map(d => `
         <div class="doctor-card">
-            <div class="doctor-avatar">✚</div>
+            <div class="doctor-avatar">Γ£Ü</div>
             <h2>${d.name}</h2>
             <p>${d.department}</p>
             <p>Consultation Fee: PKR ${d.fee}</p>
@@ -260,7 +287,7 @@ function renderAppointments() {
                             onclick="cancelAppointment('${a.id}')">
                             Cancel
                         </button>
-                    ` : "—"}
+                    ` : "ΓÇö"}
                 </td>
             </tr>
         `;
