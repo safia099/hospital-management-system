@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare | Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+
+        <div class="login-banner">
+            <div class="logo">✚ MediCare</div>
+            <h1>Better Healthcare.<br>Smarter Management.</h1>
+            <p>A centralized platform for managing patients,
+                doctors, appointments and hospital services.</p>
+            <span>Hospital Management System</span>
+        </div>
+
+        <div class="login-form">
+            <h2>Welcome Back</h2>
+            <p>Sign in to your hospital account.</p>
+
+            <form id="loginForm">
+
+                <label>Email Address</label>
+                <input type="email" placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" placeholder="Enter your password"
+                       minlength="6" required>
+
+                <label>Select Role</label>
+                <select required>
+                    <option value="">Select your role</option>
+                    <option>Administrator</option>
+                    <option>Doctor</option>
+                    <option>Patient</option>
+                    <option>Receptionist</option>
+                    <option>Nurse</option>
+                    <option>Lab Technician</option>
+                    <option>Pharmacist</option>
+                    <option>Billing Officer</option>
+                </select>
+
+                <button type="submit">Sign In →</button>
+
+            </form>
+
+            <p class="demo-note">Academic prototype — Demo login only</p>
+            <p class="copyright">© 2026 MediCare HMS</p>
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
