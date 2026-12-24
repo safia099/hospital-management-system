@@ -1,44 +1,31 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MediCare | Doctors</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse doctors, manage staff or set availability.">
+    <title>MediCare | Clinical team</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
-<body>
-
-    <aside class="sidebar">
-        <div class="logo">✚ MediCare</div>
-        <nav>
-            <a href="dashboard.html">▦ Dashboard</a>
-            <a href="patients.html">♙ Patients</a>
-            <a href="doctors.html" class="active">✚ Doctors</a>
-            <a href="appointments.html">▣ Appointments</a>
-            <a href="index.html" onclick="logout(); return false;">↪ Logout</a>
-        </nav>
-    </aside>
-
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <h1>Our Doctors</h1>
-                <p>Find doctors by name or specialization</p>
-            </div>
-            <strong id="userRole"></strong>
-        </header>
-
-        <section class="panel">
-            <input id="doctorSearch"
-                   placeholder="Search doctors or departments...">
-        </section>
-
-        <div class="doctor-grid" id="doctorGrid"></div>
-
-    </main>
-
-    <script src="js/script.js"></script>
+<body data-page="doctors">
+    <div class="shell">
+        <aside>
+            <div class="brand"><b>+</b>MediCare</div>
+            <nav aria-label="Workspace"></nav>
+            <button onclick="switchRole()">⇄ Switch role</button>
+        </aside>
+        <div>
+            <header></header>
+            <main aria-label="Clinical team">
+                <div id="msg" role="status" hidden></div>
+                <div id="content"></div>
+                <footer>
+                    <small>SE282 · Interactive prototype · Switch roles to follow a visit.</small>
+                </footer>
+            </main>
+        </div>
+    </div>
+    <dialog id="popup" aria-labelledby="dialogTitle"></dialog>
 </body>
 </html>

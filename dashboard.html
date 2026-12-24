@@ -1,127 +1,31 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MediCare | Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="View the current role and its shortcuts.">
+    <title>MediCare | Overview</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
-<body>
-
-    <aside class="sidebar">
-        <div class="logo">✚ MediCare</div>
-
-        <nav>
-            <a href="dashboard.html" class="active">▦ Dashboard</a>
-            <a href="patients.html">♙ Patients</a>
-            <a href="doctors.html">✚ Doctors</a>
-            <a href="appointments.html">▣ Appointments</a>
-            <a href="index.html" onclick="logout(); return false;">↪ Logout</a>
-        </nav>
-    </aside>
-
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <h1>Hospital Dashboard</h1>
-                <p>Welcome to MediCare Hospital Management System</p>
-            </div>
-
-            <div>
-                <strong id="userRole">Demo User</strong>
-            </div>
-        </header>
-
-        <section class="stats">
-
-            <div class="stat-card">
-                <p>Total Patients</p>
-                <h2>1,248</h2>
-                <small>Registered patients</small>
-            </div>
-
-            <div class="stat-card">
-                <p>Appointments Today</p>
-                <h2>48</h2>
-                <small>Scheduled visits</small>
-            </div>
-
-            <div class="stat-card">
-                <p>Available Doctors</p>
-                <h2>24</h2>
-                <small>Across departments</small>
-            </div>
-
-            <div class="stat-card">
-                <p>Available Beds</p>
-                <h2>36</h2>
-                <small>Out of 100 beds</small>
-            </div>
-
-        </section>
-
-        <section class="panel">
-            <h2>Quick Actions</h2>
-
-            <div class="actions">
-                <a href="patients.html" class="btn">+ Register Patient</a>
-                <a href="appointments.html" class="btn">+ Book Appointment</a>
-                <a href="doctors.html" class="btn">View Doctors</a>
-            </div>
-        </section>
-
-        <section class="panel">
-            <h2>Recent Appointments</h2>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Patient ID</th>
-                        <th>Patient Name</th>
-                        <th>Doctor</th>
-                        <th>Department</th>
-                        <th>Time</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>MRN-001</td>
-                        <td>Sample Patient 1</td>
-                        <td>Dr. Ahmed</td>
-                        <td>Cardiology</td>
-                        <td>10:00 AM</td>
-                        <td><span class="status">Confirmed</span></td>
-                    </tr>
-
-                    <tr>
-                        <td>MRN-002</td>
-                        <td>Sample Patient 2</td>
-                        <td>Dr. Ayesha</td>
-                        <td>Dermatology</td>
-                        <td>11:30 AM</td>
-                        <td><span class="status">Confirmed</span></td>
-                    </tr>
-
-                    <tr>
-                        <td>MRN-003</td>
-                        <td>Sample Patient 3</td>
-                        <td>Dr. Ali</td>
-                        <td>Neurology</td>
-                        <td>12:00 PM</td>
-                        <td><span class="status">Confirmed</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <p>© 2026 MediCare HMS | SE282 | UMT | Demo Data</p>
-
-    </main>
-
-    <script src="js/script.js"></script>
+<body data-page="dashboard">
+    <div class="shell">
+        <aside>
+            <div class="brand"><b>+</b>MediCare</div>
+            <nav aria-label="Workspace"></nav>
+            <button onclick="switchRole()">⇄ Switch role</button>
+        </aside>
+        <div>
+            <header></header>
+            <main aria-label="Overview">
+                <div id="msg" role="status" hidden></div>
+                <div id="content"></div>
+                <footer>
+                    <small>SE282 · Interactive prototype · Switch roles to follow a visit.</small>
+                </footer>
+            </main>
+        </div>
+    </div>
+    <dialog id="popup" aria-labelledby="dialogTitle"></dialog>
 </body>
 </html>
